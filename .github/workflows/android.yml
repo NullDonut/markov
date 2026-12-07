@@ -29,7 +29,17 @@ jobs:
           packages: 'platforms;android-37.0 build-tools;37.0.0 platform-tools'
 
       - name: Assemble debug APK
-        run: gradle :app:assembleDebug --stacktrace --no-daemon
+        run: |
+          set +e
+          gradle :app:assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            grep -nE '^e: |FAILURE: Build failed|What went wrong|Execution failed for task|Could not resolve all|Unresolved reference|None of the following functions|Cannot access|Type mismatch|Caused by:' build.log | head -80 > errors.txt || true
+            [ -s errors.txt ] || tail -n 60 build.log > errors.txt
+            encoded=$(sed -e 's/%/%25/g' errors.txt | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')
+            echo "::error title=Build errors::${encoded}"
+            exit "$status"
+          fi
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
