@@ -35,11 +35,11 @@ import androidx.compose.ui.unit.dp
 import com.markov.toolbox.ui.ToolScaffold
 import kotlin.math.abs
 
-private data class Unit(val name: String, val factor: Double)
+private data class UnitDef(val name: String, val factor: Double)
 
 private data class UCategory(
     val name: String,
-    val units: List<Unit>,
+    val units: List<UnitDef>,
     val temperature: Boolean = false
 )
 
@@ -47,34 +47,34 @@ private val categories = listOf(
     UCategory(
         "Length",
         listOf(
-            Unit("mm", 0.001), Unit("cm", 0.01), Unit("m", 1.0), Unit("km", 1000.0),
-            Unit("in", 0.0254), Unit("ft", 0.3048), Unit("mi", 1609.344)
+            UnitDef("mm", 0.001), UnitDef("cm", 0.01), UnitDef("m", 1.0), UnitDef("km", 1000.0),
+            UnitDef("in", 0.0254), UnitDef("ft", 0.3048), UnitDef("mi", 1609.344)
         )
     ),
     UCategory(
         "Mass",
         listOf(
-            Unit("mg", 0.001), Unit("g", 1.0), Unit("kg", 1000.0),
-            Unit("oz", 28.3495), Unit("lb", 453.592)
+            UnitDef("mg", 0.001), UnitDef("g", 1.0), UnitDef("kg", 1000.0),
+            UnitDef("oz", 28.3495), UnitDef("lb", 453.592)
         )
     ),
     UCategory(
         "Data",
         listOf(
-            Unit("B", 1.0), Unit("KB", 1024.0), Unit("MB", 1048576.0),
-            Unit("GB", 1073741824.0), Unit("TB", 1099511627776.0)
+            UnitDef("B", 1.0), UnitDef("KB", 1024.0), UnitDef("MB", 1048576.0),
+            UnitDef("GB", 1073741824.0), UnitDef("TB", 1099511627776.0)
         )
     ),
     UCategory(
         "Volume",
         listOf(
-            Unit("ml", 0.001), Unit("L", 1.0), Unit("cup", 0.236588),
-            Unit("pint", 0.473176), Unit("gallon", 3.78541)
+            UnitDef("ml", 0.001), UnitDef("L", 1.0), UnitDef("cup", 0.236588),
+            UnitDef("pint", 0.473176), UnitDef("gallon", 3.78541)
         )
     ),
     UCategory(
         "Temp",
-        listOf(Unit("°C", 1.0), Unit("°F", 1.0), Unit("K", 1.0)),
+        listOf(UnitDef("°C", 1.0), UnitDef("°F", 1.0), UnitDef("K", 1.0)),
         temperature = true
     )
 )
