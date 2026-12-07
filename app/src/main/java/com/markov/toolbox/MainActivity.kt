@@ -5,6 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -16,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.IntOffset
 import com.markov.toolbox.home.HomeScreen
 import com.markov.toolbox.tools.CalculatorScreen
 import com.markov.toolbox.tools.ClipboardScreen
@@ -62,21 +69,36 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    if (openTool == null) {
-                        HomeScreen(
-                            lastUsed = if (lastUsedName.isEmpty()) {
-                                null
-                            } else {
-                                runCatching { ToolId.valueOf(lastUsedName) }.getOrNull()
-                            },
-                            onOpen = { id ->
-                                openName = id.name
-                                lastUsedName = id.name
-                                prefs.edit().putString("last_used", id.name).apply()
-                            }
-                        )
-                    } else {
-                        ToolHost(openTool, onBack = { openName = "" })
+                    AnimatedContent(
+                        targetState = openTool,
+                        transitionSpec = {
+                            val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+                            val enter = fadeIn(
+                                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+                            ) + slideInHorizontally(animationSpec = spatial) { it / 8 }
+                            val exit = fadeOut(
+                                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+                            ) + slideOutHorizontally(animationSpec = spatial) { -it / 8 }
+                            enter togetherWith exit
+                        },
+                        label = "screen"
+                    ) { tool ->
+                        if (tool == null) {
+                            HomeScreen(
+                                lastUsed = if (lastUsedName.isEmpty()) {
+                                    null
+                                } else {
+                                    runCatching { ToolId.valueOf(lastUsedName) }.getOrNull()
+                                },
+                                onOpen = { id ->
+                                    openName = id.name
+                                    lastUsedName = id.name
+                                    prefs.edit().putString("last_used", id.name).apply()
+                                }
+                            )
+                        } else {
+                            ToolHost(tool, onBack = { openName = "" })
+                        }
                     }
                 }
             }

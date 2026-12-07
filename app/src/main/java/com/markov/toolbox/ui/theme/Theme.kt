@@ -12,14 +12,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 // M3 Expressive tonal containment: the page is `background`; grouped content sits
-// on the surface-container ramp instead of using dividers or shadows.
+// on the surface-container ramp. Primary/secondary/tertiary carry real colour so
+// the shape seats on the home board can differentiate by section.
 private val DarkColors = darkColorScheme(
     primary = SafetyOrange,
     onPrimary = OnOrange,
     primaryContainer = OrangeContainerDark,
     onPrimaryContainer = OrangeOnContainerDark,
-    secondary = SteelLight,
-    onSecondary = OnOrange,
+    secondary = Color(0xFF7FD1CB),
+    onSecondary = Color(0xFF003733),
+    secondaryContainer = Color(0xFF0E4F4B),
+    onSecondaryContainer = Color(0xFF9BF1EA),
+    tertiary = Color(0xFFE7B8FF),
+    onTertiary = Color(0xFF4A255E),
+    tertiaryContainer = Color(0xFF5F3A75),
+    onTertiaryContainer = Color(0xFFF3D9FF),
     background = FoamDark,
     onBackground = SilhouetteLight,
     surface = BoardDark,
@@ -42,8 +49,14 @@ private val LightColors = lightColorScheme(
     onPrimary = Color.White,
     primaryContainer = Color(0xFFFFDBC8),
     onPrimaryContainer = Color(0xFF3A1500),
-    secondary = SteelDark,
+    secondary = Color(0xFF316A66),
     onSecondary = Color.White,
+    secondaryContainer = Color(0xFFB6ECE7),
+    onSecondaryContainer = Color(0xFF00201E),
+    tertiary = Color(0xFF6A4C7D),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFF0D8FF),
+    onTertiaryContainer = Color(0xFF251432),
     background = FoamLight,
     onBackground = InkLight,
     surface = BoardLight,
@@ -61,7 +74,7 @@ private val LightColors = lightColorScheme(
     error = Color(0xFFB3261E)
 )
 
-// The full M3E corner scale, including the 1.4+ increased and xxl steps.
+// The full M3E corner scale, including the increased and xxl steps.
 private val MarkovShapes = Shapes(
     extraSmall = RoundedCornerShape(4.dp),
     small = RoundedCornerShape(8.dp),
