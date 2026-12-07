@@ -1,6 +1,7 @@
 package com.markov.toolbox.tools
 
 import android.Manifest
+import android.content.ClipData
 import android.content.Context
 import android.content.pm.PackageManager
 import android.hardware.camera2.CameraCharacteristics
@@ -39,9 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.markov.toolbox.ui.ToolScaffold
@@ -55,7 +54,10 @@ fun ColorPickerScreen(onBack: () -> Unit) {
     var red by remember { mutableStateOf(200f) }
     var green by remember { mutableStateOf(120f) }
     var blue by remember { mutableStateOf(60f) }
-    val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
+    val clipboardManager = remember {
+        context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+    }
 
     val color = Color(red = red / 255f, green = green / 255f, blue = blue / 255f)
     val hex = String.format("#%02X%02X%02X", red.toInt(), green.toInt(), blue.toInt())
@@ -88,7 +90,7 @@ fun ColorPickerScreen(onBack: () -> Unit) {
             ChannelSlider("Green", green) { green = it }
             ChannelSlider("Blue", blue) { blue = it }
 
-            Button(onClick = { clipboard.setText(AnnotatedString(hex)) }) { Text("Copy $hex") }
+            Button(onClick = { clipboardManager.setPrimaryClip(ClipData.newPlainText("Markov", hex)) }) { Text("Copy $hex") }
         }
     }
 }

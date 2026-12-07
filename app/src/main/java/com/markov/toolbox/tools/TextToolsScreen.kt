@@ -1,6 +1,7 @@
 package com.markov.toolbox.tools
 
 import android.content.ClipData
+import android.content.ClipData
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,9 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.markov.toolbox.ui.ToolScaffold
 import org.json.JSONArray
@@ -43,7 +42,10 @@ import org.json.JSONArray
 fun TextToolsScreen(onBack: () -> Unit) {
     var input by remember { mutableStateOf("") }
     val output = remember { mutableStateOf("") }
-    val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
+    val clipboardManager = remember {
+        context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+    }
 
     val chars = input.length
     val words = if (input.isBlank()) 0 else input.trim().split(Regex("\\s+")).size
@@ -80,7 +82,9 @@ fun TextToolsScreen(onBack: () -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TransformChip("Reverse") { output.value = input.reversed() }
                 TransformChip("Trim") { output.value = input.trim() }
-                TransformChip("Copy", primary = true) { clipboard.setText(AnnotatedString(output.value)) }
+                TransformChip("Copy", primary = true) {
+                    clipboardManager.setPrimaryClip(ClipData.newPlainText("Markov", output.value))
+                }
             }
 
             OutlinedTextField(

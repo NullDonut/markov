@@ -1,8 +1,12 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 package com.markov.toolbox.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -25,6 +29,8 @@ private val DarkColors = darkColorScheme(
     onSurface = SilhouetteLight,
     surfaceVariant = PocketDark,
     onSurfaceVariant = MutedInkDark,
+    surfaceDim = Color(0xFF111315),
+    surfaceBright = Color(0xFF343A40),
     surfaceContainerLowest = Color(0xFF111315),
     surfaceContainerLow = Color(0xFF1E2226),
     surfaceContainer = Color(0xFF24282D),
@@ -47,6 +53,8 @@ private val LightColors = lightColorScheme(
     onSurface = InkLight,
     surfaceVariant = PocketLight,
     onSurfaceVariant = MutedInkLight,
+    surfaceDim = Color(0xFFD6CFC2),
+    surfaceBright = Color(0xFFFCFBF9),
     surfaceContainerLowest = Color(0xFFFCFBF9),
     surfaceContainerLow = Color(0xFFF2EEE7),
     surfaceContainer = Color(0xFFEBE6DD),
@@ -56,13 +64,16 @@ private val LightColors = lightColorScheme(
     error = Color(0xFFB3261E)
 )
 
-// The M3E corner scale (the 1.4+ increased/xxl steps need material3 1.4).
+// The full M3E corner scale, including the 1.4+ increased and xxl steps.
 private val MarkovShapes = Shapes(
     extraSmall = RoundedCornerShape(4.dp),
     small = RoundedCornerShape(8.dp),
     medium = RoundedCornerShape(12.dp),
     large = RoundedCornerShape(16.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+    largeIncreased = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+    extraLargeIncreased = RoundedCornerShape(32.dp),
+    extraExtraLarge = RoundedCornerShape(48.dp)
 )
 
 @Composable
@@ -70,10 +81,11 @@ fun MarkovTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    MaterialTheme(
+    MaterialExpressiveTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
-        typography = MarkovTypography,
+        motionScheme = MotionScheme.expressive(),
         shapes = MarkovShapes,
+        typography = MarkovTypography,
         content = content
     )
 }

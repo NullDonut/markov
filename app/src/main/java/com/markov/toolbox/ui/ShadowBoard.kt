@@ -1,9 +1,10 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 package com.markov.toolbox.ui
 
 import android.provider.Settings
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,6 +33,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /** True when the system's animator duration scale is 0 ("Remove animations"). */
@@ -50,7 +53,7 @@ fun rememberReducedMotion(): Boolean {
 
 /**
  * An M3 Expressive tool tile: a tonal shape-xl container whose corners morph on
- * press (shape-xl -> shape-lg) on a spatial spring, the kit's baseline behaviour.
+ * press (shape-xl -> shape-lg), driven by the theme's expressive motion scheme.
  */
 @Composable
 fun Pocket(
@@ -67,9 +70,9 @@ fun Pocket(
     val corner by animateDpAsState(
         targetValue = if (pressed) 16.dp else 28.dp,
         animationSpec = if (reducedMotion) {
-            snap()
+            snap<Dp>()
         } else {
-            spring(dampingRatio = 0.8f, stiffness = 380f)
+            MaterialTheme.motionScheme.defaultSpatialSpec<Dp>()
         },
         label = "pocketCorner"
     )
