@@ -1,7 +1,6 @@
 package com.markov.toolbox.tools
 
 import android.content.ClipData
-import android.content.ClipData
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
