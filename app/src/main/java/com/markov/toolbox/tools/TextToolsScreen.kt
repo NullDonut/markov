@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -211,7 +211,7 @@ fun NotesScreen(onBack: () -> Unit) {
                         }
                     }
                 ) {
-                    Icon(Icons.Filled.Add, contentDescription = "Add note")
+                    Icon(Icons.Outlined.Add, contentDescription = "Add note")
                 }
             }
 
@@ -239,7 +239,7 @@ fun NotesScreen(onBack: () -> Unit) {
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         IconButton(onClick = { update(notes.filterIndexed { i, _ -> i != index }) }) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Delete note")
+                            Icon(Icons.Outlined.Delete, contentDescription = "Delete note")
                         }
                     }
                 }
