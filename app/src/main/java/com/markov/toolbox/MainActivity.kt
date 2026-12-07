@@ -65,6 +65,7 @@ class MainActivity : ComponentActivity() {
 
                 BackHandler(enabled = openTool != null) { openName = "" }
 
+                val motion = MaterialTheme.motionScheme
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -72,12 +73,12 @@ class MainActivity : ComponentActivity() {
                     AnimatedContent(
                         targetState = openTool,
                         transitionSpec = {
-                            val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+                            val spatial = motion.defaultSpatialSpec<IntOffset>()
                             val enter = fadeIn(
-                                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+                                animationSpec = motion.defaultEffectsSpec<Float>()
                             ) + slideInHorizontally(animationSpec = spatial) { it / 8 }
                             val exit = fadeOut(
-                                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+                                animationSpec = motion.fastEffectsSpec<Float>()
                             ) + slideOutHorizontally(animationSpec = spatial) { -it / 8 }
                             enter togetherWith exit
                         },
