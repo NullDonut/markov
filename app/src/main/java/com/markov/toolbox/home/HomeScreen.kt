@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,20 +32,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.markov.toolbox.ToolCategory
 import com.markov.toolbox.ToolId
 import com.markov.toolbox.bySearch
 import com.markov.toolbox.toolsByCategory
 import com.markov.toolbox.ui.Pocket
-import com.markov.toolbox.ui.toolShape
-
-private data class Seat(val color: Color, val content: Color)
-
-private fun seatFor(title: String, colors: ColorScheme): Seat = when (title) {
-    ToolCategory.MEASURE.label -> Seat(colors.primary, colors.onPrimary)
-    ToolCategory.SCAN.label -> Seat(colors.secondary, colors.onSecondary)
-    else -> Seat(colors.tertiary, colors.onTertiary)
-}
 
 @Composable
 fun HomeScreen(
@@ -112,7 +101,6 @@ fun HomeScreen(
         ) {
             groups.forEach { (title, tools) ->
                 if (tools.isNotEmpty()) {
-                    val seat = seatFor(title, colors)
                     item(span = { GridItemSpan(maxLineSpan) }, key = "head_$title") {
                         SectionHeader(title)
                     }
@@ -120,10 +108,6 @@ fun HomeScreen(
                         Pocket(
                             label = tool.title,
                             icon = tool.icon,
-                            seatShape = toolShape(tool.id.ordinal),
-                            seatColor = seat.color,
-                            seatContentColor = seat.content,
-                            appearIndex = tool.id.ordinal,
                             onClick = { onOpen(tool.id) }
                         )
                     }

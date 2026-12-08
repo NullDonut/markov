@@ -93,7 +93,9 @@ fun MarkovTheme(
 ) {
     MaterialExpressiveTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
-        motionScheme = MotionScheme.expressive(),
+        // Utility surface: standard motion for routine actions. The one expressive
+        // moment (the screen transition) requests its own spec where it is used.
+        motionScheme = MotionScheme.standard(),
         shapes = MarkovShapes,
         typography = MarkovTypography,
         content = content

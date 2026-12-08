@@ -13,6 +13,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -66,6 +67,7 @@ class MainActivity : ComponentActivity() {
                 BackHandler(enabled = openTool != null) { openName = "" }
 
                 val motion = MaterialTheme.motionScheme
+                val expressiveMotion = remember { MotionScheme.expressive() }
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -73,7 +75,7 @@ class MainActivity : ComponentActivity() {
                     AnimatedContent(
                         targetState = openTool,
                         transitionSpec = {
-                            val spatial = motion.defaultSpatialSpec<IntOffset>()
+                            val spatial = expressiveMotion.defaultSpatialSpec<IntOffset>()
                             val enter = fadeIn(
                                 animationSpec = motion.defaultEffectsSpec<Float>()
                             ) + slideInHorizontally(animationSpec = spatial) { it / 8 }

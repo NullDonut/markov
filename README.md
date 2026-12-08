@@ -67,8 +67,9 @@ screen:
 - Material 3 Expressive: tonal `surfaceContainer*` surfaces instead of dividers or
   shadows, the M3E corner scale, and the beyond-pill pill search.
 - Signature move: each tool tile is a `shape-xl` container whose corners morph to
-  `shape-lg` on press, driven by the theme's expressive motion scheme; reduced
-  motion (animator scale 0) snaps instead.
+  `shape-lg` on press, and navigation home ↔ tool rides an expressive spring; the
+  theme otherwise uses `MotionScheme.standard()` for routine utility actions, and
+  reduced motion (animator scale 0) snaps instead.
 - Emphasis through weight: the fifteen Material type styles plus their emphasized
   twins, one family. Touch targets stay at/above 48 dp.
 - The finish review and `DESIGN.md` are produced after a green build plus your
